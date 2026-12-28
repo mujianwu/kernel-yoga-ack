@@ -1,0 +1,14 @@
+// SPDX-License-Identifier: GPL-2.0-only
+#include "x1e80100-lenovo-yoga-slim7x.dts"
+&pcie6a { status = "disabled"; };
+&pcie6a_phy { status = "disabled"; };
+&vreg_nvme { status = "disabled"; };
+&{/sound} { status = "disabled"; };
+&swr0 { status = "disabled"; };
+&swr1 { status = "disabled"; };
+&swr2 { status = "disabled"; };
+&swr3 { status = "disabled"; };
+&left_woofer { status = "disabled"; };
+&left_tweeter { status = "disabled"; };
+&right_woofer { status = "disabled"; };
+&right_tweeter { status = "disabled"; };
