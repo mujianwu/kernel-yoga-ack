@@ -1,3 +1,79 @@
+# Android Common Kernel for Lenovo Yoga Slim 7x
+
+This unofficial Android 16 kernel targets the Lenovo Yoga Slim 7x (83ED,
+Snapdragon X Elite). The `yoga/android16-6.12` branch provides an experimental
+arm64 configuration and a device tree for early hardware testing.
+Google and Lenovo do not maintain this branch.
+
+**Hardware status** — The P6.8 build (`6.12.81-yoga-p68`) produced a kernel
+image, a device tree blob and 79 modules. QEMU tests verified read-only USB
+storage access with both BOT and UAS. Booting this build on a physical Yoga
+and reaching the Android desktop remain unverified.
+
+## Source and changes
+
+The base is Google's [Android Common Kernel][ack] at
+[`android16-6.12-2026-06_r42`][r42] (`4807795549a3`).
+The branch retains the upstream history, the original Yoga device tree
+and the standard GKI configuration.
+
+- [`yoga_slim7x_defconfig`][config] enables the power key and a HiDPI console
+  font, disables EFI runtime services by default and disables the EFI and
+  block-device pstore backends.
+- [The quiet device tree][dts] includes the upstream Yoga board file and
+  disables the internal NVMe controller, its PHY and supply, the sound card,
+  four SoundWire buses and four speaker amplifiers. The [Qualcomm
+  Makefile][makefile] adds a separate build target for this variant.
+
+The quiet configuration limits which devices the kernel uses. It cannot
+guarantee that firmware will leave the internal disk untouched.
+
+## Build on Linux
+
+Use a case-sensitive filesystem and install the [kernel build prerequisites][tools].
+The tested toolchain was Android Clang r536225 (19.0.1). Put its `bin`
+directory on `PATH`, then run these commands from the repository root.
+
+```sh
+export ARCH=arm64 LLVM=1
+out="$PWD/out/yoga"
+make O="$out" LOCALVERSION= yoga_slim7x_defconfig
+make O="$out" LOCALVERSION= -j"$(nproc)" Image modules \
+    qcom/x1e80100-lenovo-yoga-slim7x-quiet.dtb
+```
+
+The kernel image is under `out/yoga/arch/arm64/boot/`. The matching DTB is
+under `dts/qcom/` in that directory. Use modules from the same build.
+These commands build kernel artifacts only. Booting Android also requires
+device firmware, a boot environment and Android userspace.
+
+## Licensing and contributions
+
+The kernel as a whole is licensed under [GPL version 2 only][gpl] with the
+Linux syscall exception. See [COPYING](COPYING) and the [kernel licensing
+rules][rules] for details. Preserve individual file licenses and copyright
+notices when redistributing changes.
+
+For changes to this branch, explain the reason for the change and what you
+tested. Use `git commit -s` to add a `Signed-off-by` line when you can certify
+the [Developer's Certificate of Origin][dco]. For submissions to Google ACK,
+follow the upstream instructions below.
+
+[ack]: https://android.googlesource.com/kernel/common/
+[r42]: https://android.googlesource.com/kernel/common/+/refs/tags/android16-6.12-2026-06_r42
+[config]: arch/arm64/configs/yoga_slim7x_defconfig
+[dts]: arch/arm64/boot/dts/qcom/x1e80100-lenovo-yoga-slim7x-quiet.dts
+[makefile]: arch/arm64/boot/dts/qcom/Makefile
+[tools]: Documentation/process/changes.rst
+[gpl]: LICENSES/preferred/GPL-2.0
+[rules]: Documentation/process/license-rules.rst
+[dco]: Documentation/process/submitting-patches.rst
+
+---
+
+**Upstream ACK contribution guide** — On 2026-12-28, mujianwu added the
+Yoga documentation above. The original ACK instructions follow unchanged.
+
 # How do I submit patches to Android Common Kernels
 
 1. BEST: Make all of your changes to upstream Linux. If appropriate, backport to the stable releases.

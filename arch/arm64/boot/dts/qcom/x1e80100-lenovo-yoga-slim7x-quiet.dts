@@ -1,4 +1,5 @@
 // SPDX-License-Identifier: GPL-2.0-only
+// 2026-12-28: mujianwu added this variant to disable internal NVMe and audio.
 #include "x1e80100-lenovo-yoga-slim7x.dts"
 &pcie6a { status = "disabled"; };
 &pcie6a_phy { status = "disabled"; };

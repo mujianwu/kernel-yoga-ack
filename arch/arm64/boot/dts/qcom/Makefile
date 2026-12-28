@@ -1,4 +1,5 @@
 # SPDX-License-Identifier: GPL-2.0
+# 2026-12-28: mujianwu added the Yoga Slim 7x quiet DTB target.
 dtb-$(CONFIG_ARCH_QCOM)	+= apq8016-sbc.dtb
 
 apq8016-sbc-usb-host-dtbs	:= apq8016-sbc.dtb apq8016-sbc-usb-host.dtbo
