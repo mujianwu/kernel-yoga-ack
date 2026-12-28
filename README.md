@@ -55,9 +55,7 @@ rules][rules] for details. Preserve individual file licenses and copyright
 notices when redistributing changes.
 
 For changes to this branch, explain the reason for the change and what you
-tested. Use `git commit -s` to add a `Signed-off-by` line when you can certify
-the [Developer's Certificate of Origin][dco]. For submissions to Google ACK,
-follow the upstream instructions below.
+tested. For submissions to Google ACK, follow the upstream instructions below.
 
 [ack]: https://android.googlesource.com/kernel/common/
 [r42]: https://android.googlesource.com/kernel/common/+/refs/tags/android16-6.12-2026-06_r42
@@ -67,7 +65,6 @@ follow the upstream instructions below.
 [tools]: Documentation/process/changes.rst
 [gpl]: LICENSES/preferred/GPL-2.0
 [rules]: Documentation/process/license-rules.rst
-[dco]: Documentation/process/submitting-patches.rst
 
 ---
 
